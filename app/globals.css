@@ -2241,3 +2241,561 @@ footer {
   white-space: nowrap;
   border: 0;
 }
+
+/* ==========================================================================
+   Landing Page — Deep Royal Navy, Glowing Blue & Warm Gold Aesthetic
+   ========================================================================== */
+
+.home-luxury-page {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% 38%, rgba(29, 78, 216, 0.16), transparent 70%),
+    radial-gradient(ellipse 65% 35% at 50% 82%, rgba(37, 99, 235, 0.14), transparent 72%),
+    linear-gradient(180deg, #081426 0%, #0a1a33 55%, #06101f 100%);
+  color: #f8fafc;
+}
+
+.home-luxury-page > main,
+.home-luxury-page > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.home-luxury-page #plans,
+.home-luxury-page #how-it-works {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Fixed frosted dark-navy glass header always visible at top */
+.home-luxury-page .bar {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: 1120px;
+  margin: 0 auto;
+  z-index: 50;
+  padding: 0.7rem 1.25rem;
+  border-radius: 14px;
+  background-color: rgba(10, 24, 46, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow: 0 12px 32px rgba(3, 10, 22, 0.45);
+}
+
+.home-luxury-page .bar .brand-icon-box {
+  background: rgba(240, 184, 73, 0.14);
+  border: 1px solid rgba(240, 184, 73, 0.48);
+  border-radius: 10px;
+}
+
+.home-luxury-page .bar .brand-svg {
+  color: #f3c667;
+}
+
+.home-luxury-page .brand-title {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.home-luxury-page .brand-subtitle {
+  color: #f0b849;
+  font-size: 0.68rem;
+}
+
+.home-luxury-page .bar-center-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.home-luxury-page .bar-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: color 160ms ease;
+}
+
+.home-luxury-page .bar-nav-link:hover,
+.home-luxury-page .bar-nav-link.is-active {
+  color: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .home-luxury-page .bar-center-links {
+    display: none;
+  }
+}
+
+.home-luxury-page .bar .button-secondary {
+  background-color: rgba(15, 34, 64, 0.78);
+  color: #f8fafc;
+  border-color: rgba(148, 184, 232, 0.32);
+  border-radius: 8px;
+}
+
+.home-luxury-page .bar .button-secondary:hover {
+  background-color: rgba(24, 52, 96, 0.9);
+  border-color: #f0b849;
+  color: #ffffff;
+}
+
+.home-luxury-page .bar .button-gold {
+  background: linear-gradient(135deg, #f3c667 0%, #d99b38 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(217, 155, 56, 0.32);
+  text-shadow: 0 1px 2px rgba(90, 56, 8, 0.35);
+}
+
+.home-luxury-page .bar .button-gold:hover {
+  background: linear-gradient(135deg, #f7d07d 0%, #e0a33f 100%);
+}
+
+/* Lower content wrapper */
+.home-luxury-page .dashboard-main-viewport {
+  max-width: 1140px;
+  padding-top: 1.75rem;
+}
+
+.home-plans-header {
+  display: block;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.home-luxury-page .page-title {
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.home-luxury-page .page-subtitle {
+  color: #9db4ce;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* Six Standardized Equb Plan Cards */
+.home-luxury-page .plan-selection-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 980px) {
+  .home-luxury-page .plan-selection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-luxury-page .plan-selection-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-luxury-page .bar {
+    top: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    padding: 0.6rem 0.9rem;
+  }
+}
+
+.home-luxury-page .plan-card-option {
+  background: linear-gradient(145deg, rgba(16, 38, 74, 0.92) 0%, rgba(10, 24, 48, 0.96) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  border-radius: 16px;
+  padding: 1.35rem;
+  box-shadow:
+    0 12px 28px rgba(3, 10, 22, 0.42),
+    inset 0 1px 0 rgba(147, 197, 253, 0.14);
+  overflow: hidden;
+}
+
+.home-luxury-page .plan-card-option:hover {
+  border-color: rgba(240, 184, 73, 0.62);
+  background: linear-gradient(145deg, rgba(20, 46, 88, 0.96) 0%, rgba(12, 28, 56, 0.98) 100%);
+  box-shadow:
+    0 16px 36px rgba(3, 10, 22, 0.55),
+    0 0 22px rgba(59, 130, 246, 0.16);
+}
+
+.home-luxury-page .plan-card-main {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.85rem;
+  height: 100%;
+}
+
+.home-luxury-page .plan-card-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.home-luxury-page .plan-tier-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  border: none;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  margin-bottom: 0.7rem;
+}
+
+.home-luxury-page .plan-tier-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Per-plan pill & medallion accents */
+.home-luxury-page .tone-blue .plan-tier-label {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+.home-luxury-page .tone-blue .plan-visual-orb {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.28), rgba(37, 99, 235, 0.06));
+  border-color: rgba(96, 165, 250, 0.42);
+  color: #93c5fd;
+}
+
+.home-luxury-page .tone-emerald .plan-tier-label {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+.home-luxury-page .tone-emerald .plan-visual-orb {
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.26), rgba(22, 163, 74, 0.06));
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #86efac;
+}
+
+.home-luxury-page .tone-purple .plan-tier-label {
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+.home-luxury-page .tone-purple .plan-visual-orb {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.28), rgba(124, 58, 237, 0.06));
+  border-color: rgba(167, 139, 250, 0.42);
+  color: #c4b5fd;
+}
+
+.home-luxury-page .tone-amber .plan-tier-label {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+}
+.home-luxury-page .tone-amber .plan-visual-orb {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.06));
+  border-color: rgba(251, 191, 36, 0.44);
+  color: #fde68a;
+}
+
+.home-luxury-page .tone-teal .plan-tier-label {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+}
+.home-luxury-page .tone-teal .plan-visual-orb {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.28), rgba(13, 148, 136, 0.06));
+  border-color: rgba(45, 212, 191, 0.42);
+  color: #99f6e4;
+}
+
+.home-luxury-page .tone-cobalt .plan-tier-label {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+}
+.home-luxury-page .tone-cobalt .plan-visual-orb {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.3), rgba(29, 78, 216, 0.08));
+  border-color: rgba(147, 197, 253, 0.45);
+  color: #fde08d;
+}
+
+.home-luxury-page .plan-card-name {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.home-luxury-page .plan-card-amount {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f3c667;
+  margin-bottom: 0.5rem;
+}
+
+.home-luxury-page .plan-card-desc {
+  color: #b8cbe0;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  margin-bottom: 0.9rem;
+  flex: 1;
+}
+
+.home-luxury-page .plan-card-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.home-luxury-page .plan-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #dbe7f5;
+  background: rgba(8, 20, 40, 0.6);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  border-radius: 9999px;
+  padding: 0.24rem 0.6rem;
+}
+
+.home-luxury-page .plan-card-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-luxury-page .plan-visual-orb {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 12px rgba(255, 255, 255, 0.08);
+}
+
+/* How the Equb Cycle Operates Card */
+.home-luxury-page .home-cycle-card {
+  margin-top: 2.25rem;
+  background: linear-gradient(180deg, rgba(16, 36, 70, 0.86) 0%, rgba(10, 24, 48, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 16px 36px rgba(3, 10, 22, 0.45);
+}
+
+.home-luxury-page .card-title {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.home-luxury-page .card-subtitle {
+  color: #9db4ce;
+  margin-bottom: 1.75rem;
+}
+
+.home-luxury-page .steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  align-items: start;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.home-luxury-page .steps li {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.25rem 0.4rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-luxury-page .steps li.step-arrow-sep {
+  padding-top: 2.25rem;
+  color: #60a5fa;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .home-luxury-page .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .home-luxury-page .steps li.step-arrow-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-luxury-page .home-cycle-card {
+    padding: 1.35rem;
+  }
+  .home-luxury-page .steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-luxury-page .step-num-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.38);
+}
+
+.home-luxury-page .step-icon-inline {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(37, 99, 235, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  margin-bottom: 0.85rem;
+}
+
+.home-luxury-page .steps li.tone-teal .step-icon-inline {
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(45, 212, 191, 0.34);
+  color: #2dd4bf;
+}
+
+.home-luxury-page .steps li.tone-sky .step-icon-inline {
+  color: #93c5fd;
+}
+
+.home-luxury-page .steps h3 {
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.home-luxury-page .steps p {
+  color: #a8bed6;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* 3-Column Trust Strip */
+.home-luxury-page .home-trust-strip {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: linear-gradient(180deg, rgba(16, 36, 70, 0.8) 0%, rgba(10, 24, 48, 0.9) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  gap: 1.25rem;
+}
+
+.home-luxury-page .home-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-right: 1rem;
+  border-right: 1px solid rgba(96, 165, 250, 0.16);
+}
+
+.home-luxury-page .home-trust-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.home-luxury-page .home-trust-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: #60a5fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-luxury-page .home-trust-title {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.home-luxury-page .home-trust-text {
+  color: #9db4ce;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+@media (max-width: 820px) {
+  .home-luxury-page .home-trust-strip {
+    grid-template-columns: 1fr;
+  }
+  .home-luxury-page .home-trust-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.16);
+    padding-right: 0;
+    padding-bottom: 1rem;
+  }
+  .home-luxury-page .home-trust-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+/* Footer with Glowing Blue Wave */
+.home-luxury-page .home-footer {
+  position: relative;
+  border-top: none;
+  padding: 3.5rem 1rem 2rem;
+  color: #9db4ce;
+  overflow: hidden;
+}
+
+.home-luxury-page .home-footer-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-luxury-page .home-footer-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-luxury-page .home-footer-wave-glow {
+  fill: rgba(37, 99, 235, 0.26);
+}
+
+.home-luxury-page .home-footer-wave-base {
+  fill: rgba(12, 30, 62, 0.88);
+}
+
+.home-luxury-page .home-footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import {School, ArrowRight } from "lucide-react";
+import { School, ArrowRight, Home } from "lucide-react";
 
-export default function PublicHeader() {
+export default function PublicHeader({ landing = false }) {
   return (
     <header className="bar">
       <div className="bar-inner">
@@ -11,9 +11,25 @@ export default function PublicHeader() {
           </div>
           <div>
             <span className="brand-title">Unity Equb</span>
-            <span className="brand-subtitle">Financial System</span>
+            <span className="brand-subtitle">ኣንድነት ዕቁብ</span>
           </div>
         </Link>
+
+        {landing && (
+          <nav className="bar-center-links" aria-label="Landing sections">
+            <a href="#top" className="bar-nav-link is-active">
+              <Home size={14} aria-hidden="true" />
+              <span>Home</span>
+            </a>
+            <a href="#plans" className="bar-nav-link">
+              Plans
+            </a>
+            <a href="#how-it-works" className="bar-nav-link">
+              How It Works
+            </a>
+          </nav>
+        )}
+
         <nav className="nav-group" aria-label="Main navigation">
           <Link href="/signin" className="button button-sm button-secondary">
             Sign In
