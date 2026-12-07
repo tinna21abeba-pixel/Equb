@@ -14,7 +14,6 @@ export default async function MembersPage() {
   const user = await requireUser();
   const equbs = await listEqubs(user.id);
 
-  // Aggregate all members with context
   const membersList = [];
   for (const equb of equbs) {
     const round = currentRound(equb);
@@ -41,6 +40,7 @@ export default async function MembersPage() {
     <div className="members-page-container">
       <div className="page-header-row">
         <div>
+          <span className="eyebrow-label">Participant Directory</span>
           <h1 className="page-title">Member Roster</h1>
           <p className="page-subtitle">
             Centralized directory of all participants enrolled across your {equbs.length} Equb circles.

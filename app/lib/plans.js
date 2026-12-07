@@ -23,7 +23,7 @@ export const EQUB_PLANS = [
     frequency: "daily",
     maxMembers: 40,
     lotteryFrequency: "Daily",
-    targetPool: 20000, // 500 ETB * 40 members
+    targetPool: 20000,
     winnersPerDraw: 1,
     isMembershipConfigurable: false,
     isContributionConfigurable: false,
@@ -37,7 +37,7 @@ export const EQUB_PLANS = [
     frequency: "weekly",
     maxMembers: 30,
     lotteryFrequency: "Weekly",
-    targetPool: 30000, // 1000 ETB * 30 members
+    targetPool: 30000,
     winnersPerDraw: 1,
     isMembershipConfigurable: false,
     isContributionConfigurable: false,
@@ -50,9 +50,9 @@ export const EQUB_PLANS = [
     contributionAmount: 2000, 
     effectiveRoundAmount: 4000,
     frequency: "biweekly",
-    maxMembers: 25, // Configurable default
+    maxMembers: 25,
     lotteryFrequency: "Once every two weeks",
-    targetPool: 100000, // 4,000 * 25
+    targetPool: 100000,
     winnersPerDraw: 1,
     isMembershipConfigurable: true,
     isContributionConfigurable: false,
@@ -62,11 +62,11 @@ export const EQUB_PLANS = [
     id: "monthly-standard",
     name: "Monthly Equb — Standard",
     tier: "Monthly Community",
-    contributionAmount: 2000, // Default suggested
+    contributionAmount: 2000,
     frequency: "monthly",
-    maxMembers: 25, // Configurable default
+    maxMembers: 25,
     lotteryFrequency: "Monthly",
-    targetPool: 50000, // 2,000 * 25
+    targetPool: 50000,
     winnersPerDraw: 1,
     isMembershipConfigurable: true,
     isContributionConfigurable: true,

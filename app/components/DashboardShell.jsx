@@ -35,11 +35,11 @@ export default function DashboardShell({ user, children }) {
         <div className="sidebar-brand-wrapper">
           <Link href="/dashboard" className="brand-lockup" onClick={() => setMobileOpen(false)}>
             <div className="brand-icon-box">
-              <Landmark className="brand-svg" size={20} />
+              <Landmark className="brand-svg" size={18} />
             </div>
             <div>
-              <span className="brand-title"> Unity </span>
-              
+              <span className="brand-title">Unity Equb.</span>
+              <span className="brand-subtitle">Management Console</span>
             </div>
           </Link>
           <button
@@ -95,9 +95,7 @@ export default function DashboardShell({ user, children }) {
         </div>
       </aside>
 
-      {/* Main Layout Area */}
       <div className="dashboard-content-area">
-        {/* Top Navigation Bar */}
         <header className="dashboard-topbar">
           <div className="topbar-left">
             <button
@@ -131,7 +129,6 @@ export default function DashboardShell({ user, children }) {
           </div>
         </header>
 
-        {/* Dynamic Page Content */}
         <main className="dashboard-main-viewport">{children}</main>
       </div>
     </div>

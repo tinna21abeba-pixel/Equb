@@ -47,10 +47,10 @@ export default function NewEqubForm() {
 
   return (
     <div className="new-equb-container">
-      {/* Step 1: Choose an Equb Plan */}
       <div className="form-section-header">
-        <span className="section-step-badge">Step 1</span>
+        <span className="section-step-badge">01</span>
         <div>
+          <span className="eyebrow-label">Standardized Equb Plans</span>
           <h2 className="section-step-title">Select an Equb Savings Plan</h2>
           <p className="section-step-desc">
             Choose from six standardized Ethiopian community plans or create a custom structure.
@@ -61,6 +61,14 @@ export default function NewEqubForm() {
       <div className="plan-selection-grid">
         {EQUB_PLANS.map((plan) => {
           const isSelected = selectedPlanId === plan.id;
+          const formattedPool = new Intl.NumberFormat("en-US", {
+            maximumFractionDigits: 2,
+          }).format(plan.targetPool);
+          const drawLabel =
+            plan.lotteryFrequency === "Once every two weeks"
+              ? "Every two weeks"
+              : `${plan.lotteryFrequency} draws`;
+
           return (
             <div
               key={plan.id}
@@ -82,31 +90,22 @@ export default function NewEqubForm() {
               </div>
 
               <h3 className="plan-card-name">{plan.name}</h3>
+
+              <div className="plan-card-pool-figure">
+                <span className="plan-pool-amount">{formattedPool}</span>
+                <span className="plan-pool-currency">ETB</span>
+              </div>
+
               <p className="plan-card-desc">{plan.description}</p>
 
-              <div className="plan-card-specs">
-                <div className="spec-row">
-                  <span className="spec-label">Contribution:</span>
-                  <span className="spec-value highlight">{formatETB(plan.contributionAmount)}</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-label">Frequency:</span>
-                  <span className="spec-value">{plan.lotteryFrequency}</span>
-                </div>
-                <div className="spec-row">
-                  <span className="spec-label">Max Members:</span>
-                  <span className="spec-value">{plan.maxMembers} people</span>
-                </div>
-                <div className="spec-row target-pool-row">
-                  <span className="spec-label">Target Round Pool:</span>
-                  <span className="spec-value gold">{formatETB(plan.targetPool)}</span>
-                </div>
+              <div className="plan-card-footer-meta">
+                <span className="plan-footer-members">{plan.maxMembers} members</span>
+                <span className="plan-footer-freq">{drawLabel}</span>
               </div>
             </div>
           );
         })}
 
-        {/* Custom Plan Option */}
         <div
           className={`plan-card-option custom-option ${selectedPlanId === CUSTOM_PLAN_ID ? "selected" : ""}`}
           onClick={handleCustomSelect}
@@ -117,7 +116,7 @@ export default function NewEqubForm() {
           }}
         >
           <div className="plan-card-header">
-            <span className="plan-tier-label">Tailored</span>
+            <span className="plan-tier-label">Tailored Structure</span>
             {selectedPlanId === CUSTOM_PLAN_ID ? (
               <CheckCircle2 size={18} className="plan-check-icon active" />
             ) : (
@@ -125,22 +124,24 @@ export default function NewEqubForm() {
             )}
           </div>
           <h3 className="plan-card-name">Custom Equb Plan</h3>
+          <div className="plan-card-pool-figure">
+            <span className="plan-pool-amount">Flexible</span>
+            <span className="plan-pool-currency">ETB</span>
+          </div>
           <p className="plan-card-desc">
             Define customized contribution amounts, member capacities, and draw frequencies.
           </p>
-          <div className="plan-card-specs">
-            <div className="spec-row">
-              <span className="spec-label">Customizable:</span>
-              <span className="spec-value">All Parameters</span>
-            </div>
+          <div className="plan-card-footer-meta">
+            <span className="plan-footer-members">Custom capacity</span>
+            <span className="plan-footer-freq">All Parameters</span>
           </div>
         </div>
       </div>
 
-      {/* Step 2: Configure & Finalize Details */}
       <div className="form-section-header" style={{ marginTop: "2rem" }}>
-        <span className="section-step-badge">Step 2</span>
+        <span className="section-step-badge">02</span>
         <div>
+          <span className="eyebrow-label">Configuration &amp; Rules</span>
           <h2 className="section-step-title">Equb Group Configuration</h2>
           <p className="section-step-desc">
             Provide a group name, verify the schedule, and set administrative rules.
@@ -155,7 +156,6 @@ export default function NewEqubForm() {
           try {
             await createEqub(null, formData);
           } catch (err) {
-            // Next.js redirect throws a NEXT_REDIRECT error which is normal behavior
             if (err?.message?.includes("NEXT_REDIRECT")) throw err;
             setFormError(err?.message || "Failed to create Equb. Please check your inputs.");
             setIsSubmitting(false);

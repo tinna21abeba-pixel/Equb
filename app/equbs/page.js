@@ -37,11 +37,11 @@ export default async function EqubsPage() {
 
   return (
     <div className="equbs-page-container">
-      {/* Top Banner & Action */}
       <div className="page-header-row">
         <div>
+          <span className="eyebrow-label">Savings Circles</span>
           <h1 className="page-title">Equb Groups</h1>
-          <p className="page-subtitle">
+          <p className="page-subtitle" style={{ marginBottom: 0 }}>
             Overview and governance of all registered community rotating savings circles.
           </p>
         </div>
@@ -51,7 +51,6 @@ export default async function EqubsPage() {
         </Link>
       </div>
 
-      {/* Metrics Row */}
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-card-header">
@@ -92,7 +91,6 @@ export default async function EqubsPage() {
         </div>
       </div>
 
-      {/* Filterable Equb List */}
       <EqubListFilters equbs={equbs} statuses={statuses} dueDates={dueDates} />
     </div>
   );

@@ -76,6 +76,7 @@ export default async function LotteryPage() {
     <div className="lottery-page-container">
       <div className="page-header-row">
         <div>
+          <span className="eyebrow-label">Fair Server Lottery</span>
           <h1 className="page-title">Lottery & Winner Draws</h1>
           <p className="page-subtitle">
             Server-side random selection ensuring exactly one winner per round and zero duplicate winners per cycle.
@@ -103,7 +104,6 @@ export default async function LotteryPage() {
         </div>
       </div>
 
-      {/* Lottery Groups Status Grid */}
       <section className="card">
         <div className="card-header-row">
           <div>
@@ -185,7 +185,6 @@ export default async function LotteryPage() {
         )}
       </section>
 
-      {/* Historical Winners Record */}
       {allHistoricalDraws.length > 0 && (
         <section className="card">
           <div className="card-header-row">

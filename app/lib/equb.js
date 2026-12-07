@@ -8,9 +8,6 @@ export const frequencyLabels = {
   monthly: "every month",
 };
 
-/**
- * Returns the effective round contribution per member
- */
 export function roundContributionAmount(equb) {
   if (equb.planId) {
     const plan = getPlanById(equb.planId);
@@ -21,30 +18,18 @@ export function roundContributionAmount(equb) {
   return Number(equb.amount || 0);
 }
 
-/**
- * Finds the current uncompleted round in the current cycle
- */
 export const currentRound = (equb) =>
   equb.rounds.find((round) => !round.winnerId && (round.cycle ?? 1) === (equb.currentCycle ?? 1)) ??
   equb.rounds.find((round) => !round.winnerId) ??
   null;
 
-/**
- * Calculates the target pot for an equb round
- */
 export const potOf = (equb) => roundContributionAmount(equb) * equb.members.length;
 
-/**
- * Checks if the member roster is locked
- */
 export const isLocked = (equb) =>
   equb.rounds.some(
     (round) => round.winnerId || (round.payments && Object.keys(round.payments).length > 0)
   );
 
-/**
- * Normalizes a member's payment record for a given round
- */
 export function getPaymentRecord(equb, round, memberId) {
   if (!round || !round.payments || !round.payments[memberId]) {
     const isPastDue = round && dueDate(equb, round.number) < new Date();
@@ -80,36 +65,24 @@ export function getPaymentRecord(equb, round, memberId) {
   };
 }
 
-/**
- * Returns all winners within the specified or current cycle
- */
 export function cycleWinners(equb, cycleNumber = equb.currentCycle ?? 1) {
   return equb.rounds
     .filter((round) => (round.cycle ?? 1) === cycleNumber && round.winnerId)
     .map((round) => round.winnerId);
 }
 
-/**
- * Returns eligible members who have not yet won in the current cycle
- */
 export function eligibleMembers(equb) {
   const currentCycleNum = equb.currentCycle ?? 1;
   const wonInCycle = new Set(cycleWinners(equb, currentCycleNum));
   return equb.members.filter((member) => !wonInCycle.has(member.id));
 }
 
-/**
- * Fair lottery selection on the server
- */
 export function pickWinner(equb) {
   const pool = eligibleMembers(equb);
   if (pool.length === 0) return null;
   return equb.drawMethod === "order" ? pool[0] : pool[randomInt(pool.length)];
 }
 
-/**
- * Full financial and progress status
- */
 export function statusOf(equb) {
   const round = currentRound(equb);
   const currentCycleNum = equb.currentCycle ?? 1;
@@ -155,9 +128,6 @@ export function statusOf(equb) {
   };
 }
 
-/**
- * Calculates scheduled due date for a given round
- */
 export function dueDate(equb, number) {
   const date = new Date(`${equb.startDate}T00:00:00`);
   const step = Math.max(0, number - 1);

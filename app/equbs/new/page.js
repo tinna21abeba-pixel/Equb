@@ -19,6 +19,7 @@ export default async function NewEqubPage() {
       </Link>
 
       <div className="page-header-block">
+        <span className="eyebrow-label">Your Community. Your Next Chapter.</span>
         <h1 className="page-title">Establish New Equb</h1>
         <p className="page-subtitle">
           Configure a trustworthy rotating savings group tailored for your community or workplace.

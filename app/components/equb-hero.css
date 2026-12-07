@@ -1,4 +1,3 @@
-
 .eh-hero {
   position: relative;
   z-index: 1;
@@ -11,7 +10,6 @@
   color: #ffffff;
   padding: clamp(6rem, 9.5vw, 7.5rem) clamp(1rem, 4vw, 2.5rem) clamp(5.5rem, 8.5vw, 7.5rem);
 }
-
 
 .eh-project-backdrop {
   position: absolute;
@@ -50,7 +48,6 @@
   transform: scale(1.01);
 }
 
-
 .eh-backdrop-scrim {
   position: absolute;
   inset: 0;
@@ -85,7 +82,6 @@
   opacity: 1;
 }
 
-
 .eh-flag {
   position: absolute;
   inset: 0 0 auto 0;
@@ -97,7 +93,6 @@
 .eh-flag span:nth-child(1) { background: #078930; }
 .eh-flag span:nth-child(2) { background: #fcdd09; }
 .eh-flag span:nth-child(3) { background: #da121a; }
-
 
 .eh-bg-atmosphere {
   position: absolute;
@@ -212,7 +207,6 @@
   }
 }
 
-
 .eh-birr {
   width: clamp(108px, 12.5vw, 166px);
   aspect-ratio: 2.04 / 1;
@@ -249,7 +243,6 @@
   object-fit: cover;
   display: block;
 }
-
 
 .eh-content {
   position: relative;
@@ -345,7 +338,6 @@
   border-color: #f0b849;
 }
 
-/* ---------- 1s Birr Indicator ---------- */
 .eh-status-slot {
   margin-top: 1.35rem;
   min-height: 58px;
@@ -435,7 +427,6 @@
   color: #b8cbe0;
 }
 
-/* ---------- Glowing Royal-Navy Bottom Wave ---------- */
 .eh-hero-wave {
   position: absolute;
   inset: auto 0 -1px 0;
@@ -458,7 +449,6 @@
   fill: #081426;
 }
 
-
 @media (max-width: 620px) {
   .eh-hero {
     min-height: 540px;
@@ -469,7 +459,6 @@
     padding: 0.8rem 1.05rem;
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .eh-note-float,

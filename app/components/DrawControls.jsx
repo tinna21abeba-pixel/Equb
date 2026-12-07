@@ -54,7 +54,6 @@ export default function DrawControls({ equb, status, round, eligibleCount, dueDa
 
   return (
     <div className="draw-controls-panel">
-      {/* Confirmation Modal */}
       {showConfirm && (
         <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <div className="modal-box">
@@ -119,7 +118,6 @@ export default function DrawControls({ equb, status, round, eligibleCount, dueDa
         </div>
       )}
 
-      {/* Main Draw Action Bar */}
       <div className="draw-action-bar">
         <div className="draw-meta-info">
           <div className="draw-meta-chip">
@@ -137,7 +135,6 @@ export default function DrawControls({ equb, status, round, eligibleCount, dueDa
         </div>
 
         <div className="draw-buttons-cluster">
-          {/* Pause / Resume Button */}
           {round && (
             <button
               type="button"
@@ -160,7 +157,6 @@ export default function DrawControls({ equb, status, round, eligibleCount, dueDa
             </button>
           )}
 
-          {/* Trigger Draw Button */}
           {round && (
             <button
               type="button"
@@ -175,7 +171,6 @@ export default function DrawControls({ equb, status, round, eligibleCount, dueDa
             </button>
           )}
 
-          {/* Start New Cycle Button */}
           {cycleComplete && (
             <button
               type="button"
@@ -190,7 +185,6 @@ export default function DrawControls({ equb, status, round, eligibleCount, dueDa
         </div>
       </div>
 
-      {/* Advisory Messages */}
       {isPaused && (
         <div className="draw-advisory-banner warning">
           <PauseCircle size={16} />

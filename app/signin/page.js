@@ -17,28 +17,58 @@ export default async function SignInPage({ searchParams }) {
   if (await getUser()) redirect(safeNext(next));
 
   return (
-    <>
-  
-      <main className="narrow">
-        <div className="card card-emerald-accent">
-          <div className="card-header-row" style={{ marginBottom: "0.5rem" }}>
-            <h1 className="card-title">Organizer Sign In</h1>
-            <div className="brand-icon-box" style={{ width: "30px", height: "30px" }}>
-              <Lock size={15} />
+    <div className="auth-page-shell">
+      <header className="auth-header">
+        <Link href="/" className="auth-wordmark">
+          Unity Equb.
+        </Link>
+        <nav className="auth-nav-links" aria-label="Authentication navigation">
+          <Link href="/" className="auth-nav-link">
+            Home
+          </Link>
+          <Link href="/signup" className="button button-sm">
+            Start Your Equb
+          </Link>
+        </nav>
+      </header>
+
+      <main className="auth-main">
+        <div className="narrow">
+          <div className="auth-card">
+            <div className="card-header-row" style={{ marginBottom: "0.4rem" }}>
+              <div>
+                <span className="eyebrow-label">Organizer Access</span>
+                <h1 className="card-title" style={{ fontSize: "1.45rem", marginBottom: 0 }}>
+                  Sign In to Account
+                </h1>
+              </div>
+              <div className="brand-icon-box" style={{ width: "36px", height: "36px" }}>
+                <Lock size={16} />
+              </div>
             </div>
+            <p className="card-subtitle">
+              Access your account to manage Equb groups, member contributions, and lottery rounds.
+            </p>
+            <ActionForm
+              action={signIn}
+              fields={signInFields}
+              submit="Sign In"
+              hidden={{ next: safeNext(next) }}
+            />
+            <p className="hint" style={{ marginTop: "1.25rem", textAlign: "center" }}>
+              New organizer?{" "}
+              <Link href="/signup" className="gold-text font-bold">
+                Create an account
+              </Link>
+            </p>
           </div>
-          <p className="card-subtitle">Access your account to manage your Equb groups, members, and lottery rounds.</p>
-          <ActionForm
-            action={signIn}
-            fields={signInFields}
-            submit="Sign in"
-            hidden={{ next: safeNext(next) }}
-          />
-          <p className="hint" style={{ marginTop: "1rem", textAlign: "center" }}>
-            New organizer? <Link href="/signup">Create an account</Link>
-          </p>
         </div>
       </main>
-    </>
+
+      <footer className="auth-footer">
+        <span>Ethiopian Equb Management &amp; Financial System</span>
+        <span>All monetary values formatted in Ethiopian Birr (ETB).</span>
+      </footer>
+    </div>
   );
 }

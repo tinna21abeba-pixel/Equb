@@ -23,6 +23,7 @@ export default async function SettingsPage() {
     <div className="settings-page-container">
       <div className="page-header-row">
         <div>
+          <span className="eyebrow-label">System Configuration</span>
           <h1 className="page-title">System Settings & Governance</h1>
           <p className="page-subtitle">
             Centralized Equb plan definitions, administrator access controls, and operational policies.
@@ -31,7 +32,6 @@ export default async function SettingsPage() {
       </div>
 
       <div className="settings-layout-grid">
-        {/* Organizer Account */}
         <section className="card">
           <div className="card-header-row">
             <div>
@@ -64,7 +64,6 @@ export default async function SettingsPage() {
           </div>
         </section>
 
-        {/* Currency & Financial Standards */}
         <section className="card">
           <div className="card-header-row">
             <div>
@@ -95,7 +94,6 @@ export default async function SettingsPage() {
         </section>
       </div>
 
-      {/* Centralized 6 Equb Plans Configuration */}
       <section className="card card-gold-accent" style={{ marginTop: "1.5rem" }}>
         <div className="card-header-row">
           <div>

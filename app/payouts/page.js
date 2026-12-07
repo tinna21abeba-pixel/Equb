@@ -44,7 +44,6 @@ export default async function PayoutsPage() {
         });
       }
     } else {
-      // Fallback for existing historical rounds
       for (const r of equb.rounds.filter((r) => r.winnerId)) {
         const winner = equb.members.find((m) => m.id === r.winnerId);
         totalDisbursed += status.pot;
@@ -71,6 +70,7 @@ export default async function PayoutsPage() {
     <div className="payouts-page-container">
       <div className="page-header-row">
         <div>
+          <span className="eyebrow-label">Disbursement Records</span>
           <h1 className="page-title">Payout & Disbursement History</h1>
           <p className="page-subtitle">
             Transparent record of all pot disbursements, bank references, and organizer verifications.

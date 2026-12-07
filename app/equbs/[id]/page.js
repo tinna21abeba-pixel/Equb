@@ -26,7 +26,6 @@ export default async function EqubDetailPage({ params }) {
   const currentCycleNum = equb.currentCycle ?? 1;
   const unitAmount = roundContributionAmount(equb);
 
-  // Collect all payouts (both new schema and fallback from rounds)
   const payoutsList = [...(equb.payouts || [])];
   if (payoutsList.length === 0) {
     const historicalRounds = equb.rounds.filter((r) => r.winnerId);
@@ -46,7 +45,6 @@ export default async function EqubDetailPage({ params }) {
     }
   }
 
-  // Map of which round a member won in current cycle
   const wonInCurrentCycle = new Map();
   for (const r of equb.rounds.filter(
     (item) => item.winnerId && (item.cycle ?? 1) === currentCycleNum
@@ -65,9 +63,11 @@ export default async function EqubDetailPage({ params }) {
         <span>Back to All Equb Groups</span>
       </Link>
 
-      {/* Header Block */}
       <div className="equb-page-header">
         <div className="header-left-col">
+          <span className="eyebrow-label">
+            Equb Governance &middot; {frequencyLabels[equb.frequency]}
+          </span>
           <div className="title-row">
             <h1 className="page-title">{equb.name}</h1>
             {status.drawPaused && (
@@ -133,7 +133,6 @@ export default async function EqubDetailPage({ params }) {
         </div>
       </div>
 
-      {/* Current Round & Draw Governance Card */}
       <section className="card card-emerald-accent">
         <div className="card-header-row">
           <div>
@@ -161,7 +160,6 @@ export default async function EqubDetailPage({ params }) {
         />
       </section>
 
-      {/* Member Management Roster */}
       <section className="card">
         <div className="card-header-row">
           <div>
@@ -256,7 +254,6 @@ export default async function EqubDetailPage({ params }) {
         )}
       </section>
 
-      {/* Add Member Form (If not locked and not at capacity) */}
       {locked ? (
         <div className="card note-box">
           <div className="note-icon-wrap">
@@ -291,7 +288,6 @@ export default async function EqubDetailPage({ params }) {
         </section>
       )}
 
-      {/* Payout & Historical Records */}
       {payoutsList.length > 0 && (
         <section className="card">
           <div className="card-header-row">
@@ -354,7 +350,6 @@ export default async function EqubDetailPage({ params }) {
         </section>
       )}
 
-      {/* Administrative Danger Zone */}
       <details className="card danger-card">
         <summary className="danger-summary">
           <Trash2 size={16} />

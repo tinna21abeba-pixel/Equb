@@ -69,6 +69,7 @@ export default async function ContributionsPage() {
     <div className="contributions-page-container">
       <div className="page-header-row">
         <div>
+          <span className="eyebrow-label">Round Collections</span>
           <h1 className="page-title">Contribution Ledger</h1>
           <p className="page-subtitle">
             Audit contributions, track outstanding collections, and verify payments in Ethiopian Birr.
@@ -76,7 +77,6 @@ export default async function ContributionsPage() {
         </div>
       </div>
 
-      {/* Metrics Row */}
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-card-header">
@@ -106,7 +106,6 @@ export default async function ContributionsPage() {
         </div>
       </div>
 
-      {/* Payment Gateway Transparency Notice */}
       <div className="card note-box">
         <div className="note-icon-wrap">
           <CreditCard size={18} />
@@ -120,7 +119,6 @@ export default async function ContributionsPage() {
         </div>
       </div>
 
-      {/* Contributions Table */}
       <section className="card">
         <div className="card-header-row">
           <div>

@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createHmac, timingSafeEqual } from "crypto";
 import { readDb } from "@/lib/db";
@@ -13,12 +13,26 @@ function sign(value) {
   return createHmac("sha256", secret).update(value).digest("base64url");
 }
 
+async function isHttpsRequest() {
+  const headerStore = await headers();
+  const forwardedProto = headerStore.get("x-forwarded-proto");
+  if (forwardedProto) {
+    return forwardedProto.split(",")[0].trim().toLowerCase() === "https";
+  }
+  const origin = headerStore.get("origin") || headerStore.get("referer") || "";
+  if (origin.startsWith("https://")) return true;
+  if (origin.startsWith("http://")) return false;
+  return (process.env.NEXT_PUBLIC_SITE_URL || "").startsWith("https://");
+}
+
 export async function createSession(userId) {
   const payload = `${userId}.${Date.now() + maxAge * 1000}`;
+  const signature = sign(payload);
+  const secure = await isHttpsRequest();
   const store = await cookies();
-  store.set(SESSION_COOKIE, `${payload}.${sign(payload)}`, {
+  store.set(SESSION_COOKIE, `${payload}.${signature}`, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure,
     sameSite: "lax",
     path: "/",
     maxAge,
@@ -31,10 +45,12 @@ export async function destroySession() {
 }
 
 export const getUser = cache(async () => {
+  if (!process.env.SESSION_SECRET) return null;
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const [userId, expires, signature = ""] = token.split(".");
+  if (!userId || !expires || !signature) return null;
   const given = Buffer.from(signature);
   const expected = Buffer.from(sign(`${userId}.${expires}`));
   if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;

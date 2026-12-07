@@ -41,15 +41,24 @@ export async function signUp(_prev, formData) {
   const errors = validateSignUp({ ...values, password });
   if (hasErrors(errors)) return { errors, values };
 
-  const user = await mutate((db) => {
-    if (db.users.some((u) => u.email === values.email)) return null;
-    const created = { id: newId("usr"), ...values, passwordHash: hashPassword(password) };
-    db.users.push(created);
-    return created;
-  });
-  if (!user) return { errors: { email: "This email is already registered" }, values };
+  try {
+    const user = await mutate((db) => {
+      if (db.users.some((u) => u.email === values.email)) return null;
+      const created = { id: newId("usr"), ...values, passwordHash: hashPassword(password) };
+      db.users.push(created);
+      return created;
+    });
+    if (!user) return { errors: { email: "This email is already registered" }, values };
 
-  await createSession(user.id);
+    await createSession(user.id);
+  } catch (error) {
+    console.error("signUp error:", error);
+    const message = error?.message?.includes("SESSION_SECRET")
+      ? "Server configuration error: SESSION_SECRET is not set."
+      : "Registration failed due to server storage configuration.";
+    return { errors: { form: message }, values };
+  }
+
   redirect("/equbs");
 }
 
@@ -59,13 +68,22 @@ export async function signIn(_prev, formData) {
   const errors = validateSignIn({ ...values, password });
   if (hasErrors(errors)) return { errors, values };
 
-  const db = await readDb();
-  const user = db.users.find((u) => u.email === values.email);
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return { errors: { form: "Incorrect email or password" }, values };
+  try {
+    const db = await readDb();
+    const user = db.users.find((u) => u.email === values.email);
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      return { errors: { form: "Incorrect email or password" }, values };
+    }
+
+    await createSession(user.id);
+  } catch (error) {
+    console.error("signIn error:", error);
+    const message = error?.message?.includes("SESSION_SECRET")
+      ? "Server configuration error: SESSION_SECRET is not set."
+      : "Sign in failed due to server storage configuration.";
+    return { errors: { form: message }, values };
   }
 
-  await createSession(user.id);
   redirect(safeNext(formData.get("next")));
 }
 
@@ -216,11 +234,9 @@ export async function drawWinner(equbId) {
     const eligible = eligibleMembers(equb);
     if (eligible.length === 0 || equb.members.length < 2) return;
 
-    // Pick winner fairly
     const winner = pickWinner(equb);
     if (!winner) return;
 
-    // Server-side check: ensure winner hasn't won in current cycle
     const currentCycleNum = equb.currentCycle ?? 1;
     const pastWinnersInCycle = equb.rounds
       .filter((r) => (r.cycle ?? 1) === currentCycleNum && r.winnerId)
@@ -250,7 +266,6 @@ export async function drawWinner(equbId) {
       notes: "Awaiting organizer verification and payout release.",
     });
 
-    // If more eligible members remain in this cycle, queue next round
     const remainingEligible = equb.members.filter(
       (m) => ![...pastWinnersInCycle, winner.id].includes(m.id)
     );
@@ -272,7 +287,6 @@ export async function startNewCycle(equbId) {
     const currentCycleNum = equb.currentCycle ?? 1;
     const eligible = eligibleMembers(equb);
 
-    // Only allow starting new cycle when all members have won in current cycle
     if (eligible.length > 0 || equb.members.length < 2) return;
 
     if (!equb.completedCycles) equb.completedCycles = [];
@@ -288,7 +302,6 @@ export async function startNewCycle(equbId) {
     equb.currentCycle = nextCycleNum;
     equb.drawPaused = false;
 
-    // Reset round 1 for the new cycle
     equb.rounds.push({
       number: 1,
       cycle: nextCycleNum,

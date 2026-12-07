@@ -45,14 +45,12 @@ export default function EqubListFilters({ equbs, statuses, dueDates }) {
         if (sortBy === "name") return a.name.localeCompare(b.name);
         if (sortBy === "amount") return b.amount - a.amount;
         if (sortBy === "members") return b.members.length - a.members.length;
-        // Default: most recently created
         return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
       });
   }, [equbs, statuses, search, filterStatus, sortBy]);
 
   return (
     <div className="equb-listing-container">
-      {/* Controls Bar */}
       <div className="listing-controls-bar">
         <div className="search-input-wrap">
           <Search size={16} className="search-icon" />
@@ -95,7 +93,6 @@ export default function EqubListFilters({ equbs, statuses, dueDates }) {
         </div>
       </div>
 
-      {/* Results Count & Empty State */}
       {filtered.length === 0 ? (
         <div className="card empty-state-box">
           <div className="empty-state-icon">
@@ -157,7 +154,6 @@ export default function EqubListFilters({ equbs, statuses, dueDates }) {
                     </span>
                   </div>
 
-                  {/* Financial Breakdown */}
                   <div className="equb-financial-strip">
                     <div className="financial-cell">
                       <span className="cell-label">Collected This Round</span>
@@ -169,7 +165,6 @@ export default function EqubListFilters({ equbs, statuses, dueDates }) {
                     </div>
                   </div>
 
-                  {/* Round Payment Progress */}
                   <div className="mini-progress-section">
                     <div className="mini-progress-header">
                       <span>Round Contributions:</span>
@@ -186,7 +181,6 @@ export default function EqubListFilters({ equbs, statuses, dueDates }) {
                   </div>
                 </div>
 
-                {/* Footer Details */}
                 <div className="equb-card-bottom">
                   <div className="card-meta-line">
                     <span className="meta-item">

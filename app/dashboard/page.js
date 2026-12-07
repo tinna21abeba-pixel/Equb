@@ -3,7 +3,20 @@ import { requireUser } from "@/lib/session";
 import { listEqubs } from "@/lib/queries";
 import { currentRound, dueDate, statusOf, roundContributionAmount } from "@/lib/equb";
 import { formatETB, formatDate, formatDateTime } from "@/lib/format";
-import {LayoutDashboard,Layers,Users,Wallet,Trophy,ArrowRight,Receipt, Calendar, Clock,CheckCircle2,AlertCircle,TrendingUp, Receip,} from "lucide-react";
+import {
+  LayoutDashboard,
+  Layers,
+  Users,
+  Wallet,
+  Trophy,
+  ArrowRight,
+  Receipt,
+  Calendar,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+  TrendingUp,
+} from "lucide-react";
 
 export const metadata = {
   title: "Financial Dashboard",
@@ -35,7 +48,6 @@ export default async function DashboardPage() {
     totalExpected += status.expected || 0;
     totalCollected += status.collected || 0;
 
-    // Payout stats
     const payouts = equb.payouts || [];
     for (const p of payouts) {
       if (p.payoutStatus === "paid") {
@@ -97,16 +109,18 @@ export default async function DashboardPage() {
      
       <div className="dashboard-welcome-banner">
         <div>
-         
+          <span className="eyebrow-label">Financial Overview</span>
           <h1 className="welcome-title">Ethiopian Equb Financial Dashboard</h1>
           <p className="welcome-subtitle">
             Consolidated metrics, liquidity status, and lottery schedule across all your savings circles.
           </p>
         </div>
-    
+        <Link href="/equbs/new" className="button">
+          <span>Start Your Equb</span>
+          <ArrowRight size={16} />
+        </Link>
       </div>
 
-      {/* Top Key Performance Indicators */}
       <div className="stats-grid">
         <div className="stat-card">
           <div className="stat-card-header">
@@ -167,7 +181,6 @@ export default async function DashboardPage() {
 
      
       <div className="dashboard-two-col">
-        {/* Real Data Contribution Chart */}
         <section className="card card-emerald-accent">
           <div className="card-header-row">
             <div>
@@ -321,7 +334,6 @@ export default async function DashboardPage() {
         )}
       </section>
 
-      {/* Recent Historical Activity */}
       {recentActivities.length > 0 && (
         <section className="card">
           <div className="card-header-row">
